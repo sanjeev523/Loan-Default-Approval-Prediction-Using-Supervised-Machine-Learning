@@ -1,0 +1,456 @@
+{
+  "dataset": {
+    "rows": 614,
+    "cols": 13,
+    "duplicates": 0,
+    "outcome_counts": {
+      "0": 192,
+      "1": 422
+    },
+    "missing_counts": {
+      "Gender": 13,
+      "Married": 3,
+      "Dependents": 15,
+      "Self_Employed": 32,
+      "LoanAmount": 22,
+      "Loan_Amount_Term": 14,
+      "Credit_History": 50
+    },
+    "missing_pcts": {
+      "Gender": 2.12,
+      "Married": 0.49,
+      "Dependents": 2.44,
+      "Self_Employed": 5.21,
+      "LoanAmount": 3.58,
+      "Loan_Amount_Term": 2.28,
+      "Credit_History": 8.14
+    },
+    "imputation_values": {
+      "Gender": "Male",
+      "Married": "Yes",
+      "Dependents": "0",
+      "Self_Employed": "No",
+      "Credit_History": "1",
+      "Loan_Amount_Term": "360",
+      "LoanAmount": "128.0"
+    },
+    "train_size": 491,
+    "test_size": 123,
+    "train_pos": 337,
+    "train_neg": 154,
+    "test_pos": 85,
+    "test_neg": 38,
+    "credit_hist_rates": {
+      "0.0": 7.87,
+      "1.0": 79.05
+    },
+    "area_rates": {
+      "Rural": 61.45,
+      "Semiurban": 76.82,
+      "Urban": 65.84
+    }
+  },
+  "k_tuning": {
+    "k_range": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21
+    ],
+    "uniform_accs": [
+      70.66,
+      74.54,
+      75.55,
+      77.39,
+      77.18,
+      77.59,
+      77.99,
+      77.59,
+      77.39,
+      77.59,
+      77.39
+    ],
+    "weighted_accs": [
+      70.66,
+      74.34,
+      75.35,
+      76.57,
+      76.98,
+      77.59,
+      77.58,
+      77.99,
+      77.79,
+      78.2,
+      78.4
+    ],
+    "best_k_uniform": 13,
+    "best_k_weighted": 21,
+    "k_selected": 21
+  },
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 86.18,
+      "precision": 0.84,
+      "recall": 0.9882,
+      "f1": 0.9081,
+      "rej_precision": 0.9565,
+      "rej_recall": 0.5789,
+      "macro_f1": 0.8147,
+      "roc_auc": 0.8607,
+      "cv_mean": 78.81,
+      "cv_std": 4.08,
+      "cm": [
+        [
+          22,
+          16
+        ],
+        [
+          1,
+          84
+        ]
+      ],
+      "report": {
+        "Rejected": {
+          "precision": 0.9565217391304348,
+          "recall": 0.5789473684210527,
+          "f1-score": 0.7213114754098361,
+          "support": 38.0
+        },
+        "Approved": {
+          "precision": 0.84,
+          "recall": 0.9882352941176471,
+          "f1-score": 0.9081081081081082,
+          "support": 85.0
+        },
+        "accuracy": 0.8617886178861789,
+        "macro avg": {
+          "precision": 0.8982608695652174,
+          "recall": 0.7835913312693499,
+          "f1-score": 0.8147097917589721,
+          "support": 123.0
+        },
+        "weighted avg": {
+          "precision": 0.8759985860728171,
+          "recall": 0.8617886178861789,
+          "f1-score": 0.850398579307016,
+          "support": 123.0
+        }
+      },
+      "correct": 106,
+      "incorrect": 17
+    },
+    "Decision Tree": {
+      "accuracy": 86.99,
+      "precision": 0.8876,
+      "recall": 0.9294,
+      "f1": 0.908,
+      "rej_precision": 0.8235,
+      "rej_recall": 0.7368,
+      "macro_f1": 0.8429,
+      "roc_auc": 0.845,
+      "cv_mean": 78.6,
+      "cv_std": 5.91,
+      "cm": [
+        [
+          28,
+          10
+        ],
+        [
+          6,
+          79
+        ]
+      ],
+      "report": {
+        "Rejected": {
+          "precision": 0.8235294117647058,
+          "recall": 0.7368421052631579,
+          "f1-score": 0.7777777777777778,
+          "support": 38.0
+        },
+        "Approved": {
+          "precision": 0.8876404494382022,
+          "recall": 0.9294117647058824,
+          "f1-score": 0.9080459770114943,
+          "support": 85.0
+        },
+        "accuracy": 0.8699186991869918,
+        "macro avg": {
+          "precision": 0.855584930601454,
+          "recall": 0.8331269349845201,
+          "f1-score": 0.842911877394636,
+          "support": 123.0
+        },
+        "weighted avg": {
+          "precision": 0.8678337873927318,
+          "recall": 0.8699186991869918,
+          "f1-score": 0.8678005170856306,
+          "support": 123.0
+        }
+      },
+      "correct": 107,
+      "incorrect": 16
+    },
+    "KNN (k=21)": {
+      "accuracy": 81.3,
+      "precision": 0.7925,
+      "recall": 0.9882,
+      "f1": 0.8796,
+      "rej_precision": 0.9412,
+      "rej_recall": 0.4211,
+      "macro_f1": 0.7307,
+      "roc_auc": 0.7858,
+      "cv_mean": 77.39,
+      "cv_std": 4.07,
+      "cm": [
+        [
+          16,
+          22
+        ],
+        [
+          1,
+          84
+        ]
+      ],
+      "report": {
+        "Rejected": {
+          "precision": 0.9411764705882353,
+          "recall": 0.42105263157894735,
+          "f1-score": 0.5818181818181818,
+          "support": 38.0
+        },
+        "Approved": {
+          "precision": 0.7924528301886793,
+          "recall": 0.9882352941176471,
+          "f1-score": 0.8795811518324608,
+          "support": 85.0
+        },
+        "accuracy": 0.8130081300813008,
+        "macro avg": {
+          "precision": 0.8668146503884573,
+          "recall": 0.7046439628482972,
+          "f1-score": 0.7306996668253213,
+          "support": 123.0
+        },
+        "weighted avg": {
+          "precision": 0.8383999711251275,
+          "recall": 0.8130081300813008,
+          "f1-score": 0.7875893399581307,
+          "support": 123.0
+        }
+      },
+      "correct": 100,
+      "incorrect": 23
+    },
+    "Weighted KNN (k=21)": {
+      "accuracy": 82.93,
+      "precision": 0.8137,
+      "recall": 0.9765,
+      "f1": 0.8877,
+      "rej_precision": 0.9048,
+      "rej_recall": 0.5,
+      "macro_f1": 0.7659,
+      "roc_auc": 0.7783,
+      "cv_mean": 78.4,
+      "cv_std": 4.44,
+      "cm": [
+        [
+          19,
+          19
+        ],
+        [
+          2,
+          83
+        ]
+      ],
+      "report": {
+        "Rejected": {
+          "precision": 0.9047619047619048,
+          "recall": 0.5,
+          "f1-score": 0.6440677966101694,
+          "support": 38.0
+        },
+        "Approved": {
+          "precision": 0.8137254901960784,
+          "recall": 0.9764705882352941,
+          "f1-score": 0.8877005347593583,
+          "support": 85.0
+        },
+        "accuracy": 0.8292682926829268,
+        "macro avg": {
+          "precision": 0.8592436974789917,
+          "recall": 0.7382352941176471,
+          "f1-score": 0.7658841656847639,
+          "support": 123.0
+        },
+        "weighted avg": {
+          "precision": 0.8418505613627565,
+          "recall": 0.8292682926829268,
+          "f1-score": 0.8124318839490398,
+          "support": 123.0
+        }
+      },
+      "correct": 102,
+      "incorrect": 21
+    },
+    "Gaussian Naive Bayes": {
+      "accuracy": 84.55,
+      "precision": 0.83,
+      "recall": 0.9765,
+      "f1": 0.8973,
+      "rej_precision": 0.913,
+      "rej_recall": 0.5526,
+      "macro_f1": 0.7929,
+      "roc_auc": 0.7882,
+      "cv_mean": 77.18,
+      "cv_std": 4.29,
+      "cm": [
+        [
+          21,
+          17
+        ],
+        [
+          2,
+          83
+        ]
+      ],
+      "report": {
+        "Rejected": {
+          "precision": 0.9130434782608695,
+          "recall": 0.5526315789473685,
+          "f1-score": 0.6885245901639344,
+          "support": 38.0
+        },
+        "Approved": {
+          "precision": 0.83,
+          "recall": 0.9764705882352941,
+          "f1-score": 0.8972972972972973,
+          "support": 85.0
+        },
+        "accuracy": 0.8455284552845529,
+        "macro avg": {
+          "precision": 0.8715217391304347,
+          "recall": 0.7645510835913313,
+          "f1-score": 0.7929109437306159,
+          "support": 123.0
+        },
+        "weighted avg": {
+          "precision": 0.8556557087310004,
+          "recall": 0.8455284552845529,
+          "f1-score": 0.8327984121666648,
+          "support": 123.0
+        }
+      },
+      "correct": 104,
+      "incorrect": 19
+    },
+    "ANN (MLP)": {
+      "accuracy": 81.3,
+      "precision": 0.81,
+      "recall": 0.9529,
+      "f1": 0.8757,
+      "rej_precision": 0.8261,
+      "rej_recall": 0.5,
+      "macro_f1": 0.7493,
+      "roc_auc": 0.7554,
+      "cv_mean": 77.59,
+      "cv_std": 4.02,
+      "cm": [
+        [
+          19,
+          19
+        ],
+        [
+          4,
+          81
+        ]
+      ],
+      "report": {
+        "Rejected": {
+          "precision": 0.8260869565217391,
+          "recall": 0.5,
+          "f1-score": 0.6229508196721312,
+          "support": 38.0
+        },
+        "Approved": {
+          "precision": 0.81,
+          "recall": 0.9529411764705882,
+          "f1-score": 0.8756756756756757,
+          "support": 85.0
+        },
+        "accuracy": 0.8130081300813008,
+        "macro avg": {
+          "precision": 0.8180434782608696,
+          "recall": 0.7264705882352941,
+          "f1-score": 0.7493132476739035,
+          "support": 123.0
+        },
+        "weighted avg": {
+          "precision": 0.8149699540473666,
+          "recall": 0.8130081300813008,
+          "f1-score": 0.7975980778859627,
+          "support": 123.0
+        }
+      },
+      "correct": 100,
+      "incorrect": 23
+    }
+  },
+  "best_model": "Decision Tree",
+  "lr_coefs": {
+    "Credit_History": 1.2354,
+    "TotalIncome_Log": 0.1943,
+    "LoanAmount_Log": -0.2266,
+    "Loan_Amount_Term": -0.0072,
+    "EMI_Approx": -0.0494,
+    "Income_to_Loan": -0.1784,
+    "Dependents_Num": 0.1011,
+    "Gender_Male": -0.0751,
+    "Married_Yes": 0.2505,
+    "Education_Grad": 0.1628,
+    "Self_Employed_Yes": -0.0757,
+    "Area_Semiurban": 0.3727,
+    "Area_Urban": 0.0627
+  },
+  "lr_intercept": 0.8271,
+  "dt_feature_importance": {
+    "Loan_Amount_Term": 0.0,
+    "LoanAmount_Log": 0.0,
+    "Dependents_Num": 0.0,
+    "Gender_Male": 0.0,
+    "Area_Urban": 0.0,
+    "Self_Employed_Yes": 0.0,
+    "Education_Grad": 0.0,
+    "Married_Yes": 0.0,
+    "EMI_Approx": 0.0263,
+    "Area_Semiurban": 0.0279,
+    "Income_to_Loan": 0.0739,
+    "TotalIncome_Log": 0.0857,
+    "Credit_History": 0.7862
+  },
+  "ann_epochs": 45,
+  "ann_final_loss": 0.4793,
+  "sample_applicant": {
+    "Gender": "Male",
+    "Married": "Yes",
+    "Dependents": "1",
+    "Education": "Graduate",
+    "Self_Employed": "No",
+    "ApplicantIncome": 6200,
+    "CoapplicantIncome": 1800,
+    "LoanAmount": 145.0,
+    "Loan_Amount_Term": 360.0,
+    "Credit_History": 1.0,
+    "Property_Area": "Semiurban"
+  },
+  "sample_prediction": 1,
+  "sample_prob_pct": 81.49,
+  "sample_total_income": 8000,
+  "sample_emi_approx": 402.78
+}
